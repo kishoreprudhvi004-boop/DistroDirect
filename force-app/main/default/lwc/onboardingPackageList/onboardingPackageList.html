@@ -1,0 +1,98 @@
+<template>
+
+       <lightning-card class="slds-border slds-border_full slds-p-around_medium">
+            <div class="slds-grid slds-grid_align-spread slds-p-around_small">
+                <div class="slds-grid slds-grid_vertical-align-center">
+                    <div class="slds-m-right_medium">
+                        <lightning-icon icon-name="standard:account" size="small" class="header-icon"></lightning-icon>
+                    </div>
+                    <div class="slds-text-heading_medium">
+                        Onboarding Packages
+                        <div class="slds-text-body_small slds-text-color_weak">
+                            All Onboarding accounts
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <!-- <lightning-button label="Import" class="slds-m-left_small" onclick={handleImport}></lightning-button>
+                    <lightning-button label="Export" class="slds-m-left_small" onclick={handleExport}></lightning-button> -->
+                    <lightning-button label="New Onboarding Package" variant="brand" class="slds-m-left_small" onclick={handleNewPartner}></lightning-button>
+                </div>
+            </div>
+        </lightning-card>  
+
+    <lightning-card>   
+        <div class="partners-container">
+            <div class="section-header">
+                <h3 class="section-title">Active Onboarding Packages ({activePartnersCount})</h3>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="loading-container">
+                    <lightning-spinner alternative-text="Loading partners..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <div class="table-container">
+                    <table class="partners-table">
+                        <thead>
+                            <tr>
+                                <th class="table-header">PARTNER</th>
+                                <th class="table-header">ONBOARDING PACKAGE </th>
+                                <th class="table-header">TIER</th>
+                                <th class="table-header">TARGET GO LIVE</th>
+                                <!-- <th class="table-header">STATUS</th> -->
+                                <th class="table-header">RISK</th>
+                                <!-- <th class="table-header">GO-LIVE DATE</th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={partners} for:item="partner">
+                                <tr key={partner.Id} class="table-row">
+                                    <td class="table-cell">
+                                        <!-- <a href="#" class="partner-link" data-id={partner.Id}>{partner.Name}</a> -->
+                                         <a href="javascript:void(0)" 
+                                            data-id={partner.Id}
+                                            onclick={openAccountRecord}
+                                            class="partner-link">
+                                                {partner.Partner__r.Name}
+                                        </a>
+                                    </td>
+                                    <td class="table-cell">
+                                        <!-- <a href="#" class="partner-link" data-id={partner.Id}>{partner.Name}</a> -->
+                                         <a href="javascript:void(0)" 
+                                            data-id={partner.Id}
+                                            onclick={openAccountRecord}
+                                            class="partner-link">
+                                                {partner.Name}
+                                        </a>
+                                    </td>
+                                    <td class="table-cell">
+                                        <span class={partner.tierClass}>{partner.Tier__c}</span>
+                                    </td>
+                                    <td class="table-cell">
+                                        <span >{partner.formattedGoLiveDate}</span>
+                                    </td>
+                                    <!-- <td class="table-cell">{partner.Region__c}</td> -->
+                                    <!-- <td class="table-cell">
+                                        <span class={partner.statusClass}>{partner.Partner_Status__c}</span>
+                                    </td>
+                                    <td class="table-cell">
+                                        <span class={partner.healthScoreClass}>{partner.Health_Score__c}</span>
+                                    </td> -->
+                                    <td class="table-cell">
+                                        <span class={partner.RiskClass}>{partner.Risk_Level__c}</span>
+                                    </td>
+                                    
+                                    
+                                    <!-- <td class="table-cell">{partner.Go_Live_Date__c}</td> -->
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

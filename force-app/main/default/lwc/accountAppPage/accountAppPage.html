@@ -1,0 +1,263 @@
+<!-- accountDetailPage.html -->
+<template>
+    <lightning-card>
+        
+    <!-- <div class="account-detail-container"> -->
+        <!-- Account Header -->
+        <div class="account-header">
+            <div class="account-title">
+                <lightning-icon icon-name="standard:account" size="medium"></lightning-icon>
+                <div class="title-info">
+                    <h1 class="title">{accountData.Name} - Partner Account</h1>
+                    <p class="subtitle">Premium Tier • Active Partner since Mar 2024</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <template if:false={isEditMode}>
+                    <lightning-button 
+                        variant="neutral" 
+                        label="Edit" 
+                        onclick={handleEdit}>
+                    </lightning-button>
+                </template>
+                <lightning-button 
+                    variant="brand" 
+                    label="New Partner" 
+                    onclick={handleNewPartner}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- Account Information Card -->
+        <div class="info-card">
+            <div class="card-header">
+                <h2>Account Information</h2>
+            </div>
+            <div class="card-body">
+                <template if:false={isEditMode}>
+                    <!-- View Mode -->
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label class="field-label">PARTNER NAME</label>
+                            <div class="field-value">{accountData.Name}</div>
+                        </div>
+                        <div class="info-item">
+                            <label class="field-label">PARTNER TIER</label>
+                            <div class={partnerTierClass}>
+                                {accountData.Partner_Tier__c}
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <label class="field-label">REGION</label>
+                            <div class="field-value">{accountData.Region__c}</div>
+                        </div>
+                       
+                        <div class="info-item">
+                            <label class="field-label">PARTNER STATUS</label>
+                            <div class={partnerStatusClass}>
+                                {accountData.Partner_Status__c}
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <label class="field-label">PRIMARY CONTACT</label>
+                            <a href="#" class="contact-link" onclick={handleContactNavigation}>{accountData.Primary_Contact__c}</a>
+                        </div>
+                        <div class="info-item">
+                            <label class="field-label">GO-LIVE DATE</label>
+                            <div class="field-value">March 15, 2024</div>
+                        </div>
+                        <div class="info-item">
+                            <label class="field-label">CURRENT PLAN</label>
+                            <div class="field-value">Premium Distribution + GroupSpeed</div>
+                        </div>
+                        <div class="info-item">
+                            <label class="field-label">MONTHLY REVENUE</label>
+                            <div class="field-value revenue">{formattedRevenue}</div>
+                        </div>
+                        <div>
+                            <label class="field-label">TOTAL ARTISTS</label>
+                            <div class="field-value">{accountData.Total_Artists__c}</div>
+                        </div>
+                        <!-- <div>
+                            <label class="field-label">ACCOUNT TYPE</label>
+                            <div class="field-value">{accountData.Type}</div>
+                        </div> -->
+                    </div>
+                </template>
+                
+                <template if:true={isEditMode}>
+                    <!-- Edit Mode -->
+                    <!-- Replace your existing lightning-record-edit-form section with this -->
+
+                    <lightning-record-edit-form 
+                        object-api-name="Account" 
+                        record-id={recordId}
+                        onsuccess={handleSuccess}
+                        onerror={handleError}>
+                        <div class="edit-grid">
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="Partner_Tier__c"></lightning-input-field>
+                            <lightning-input-field field-name="Partner_Status__c"></lightning-input-field>
+                            <lightning-input-field field-name="Region__c"></lightning-input-field>
+                            <lightning-input-field field-name="Primary_Contact__c"></lightning-input-field>
+                            <lightning-input-field field-name="AnnualRevenue"></lightning-input-field>
+                            <!-- <lightning-input-field field-name="Total_Artists__c"></lightning-input-field> -->
+                            <lightning-input-field field-name="Type"></lightning-input-field>
+                        </div>
+                        <div class="edit-actions">
+                            <lightning-button 
+                                variant="neutral" 
+                                label="Cancel" 
+                                onclick={handleCancel}
+                                disabled={isLoading}>
+                            </lightning-button>
+                            <lightning-button 
+                                variant="brand" 
+                                label="Save" 
+                                type="submit"
+                                disabled={isLoading}>
+                            </lightning-button>
+                            <template if:true={isLoading}>
+                                <lightning-spinner alternative-text="Saving..." size="small"></lightning-spinner>
+                            </template>
+                        </div>
+                    </lightning-record-edit-form>
+                </template>
+            </div>
+        </div>
+
+        <!-- Partner Health Score Card -->
+        <div class="info-card">
+            <div class="card-header">
+                <h2>Partner Health Score</h2>
+            </div>
+            <div class="card-body">
+                <div class="health-score-grid">
+                    <div class="health-metric">
+                        <label class="field-label">OVERALL SCORE</label>
+                        <div class="score-container">
+                            <div class={healthScoreClass}>{partnerHealthScore.Score__c}</div>
+                            <span class="score-label">{healthScoreLabel}</span>
+                        </div>
+                    </div>
+                    <div class="health-metric">
+                        <label class="field-label">USAGE INDEX</label>
+                        <div class="field-value">92% (High Engagement)</div>
+                    </div>
+                    <div class="health-metric">
+                        <label class="field-label">NPS SCORE</label>
+                        <div class="field-value">9 (Promoter)</div>
+                    </div>
+                    <div class="health-metric">
+                        <label class="field-label">SUPPORT TICKETS (30D)</label>
+                        <div class="field-value">2 (Low)</div>
+                    </div>
+                    <div class="health-metric">
+                        <label class="field-label">CHURN RISK</label>
+                        <div class={riskFlagClass}>{partnerHealthScore.Risk_Flag__c}</div>
+                    </div>
+                    <div class="health-metric">
+                        <label class="field-label">LAST REVIEW</label>
+                        <div class="field-value">Q2 2024 QBR - Jul 15, 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stores Section -->
+        <div class="info-card">
+            <div class="card-header">
+                <h2>Stores ({stores.length})</h2>
+                <lightning-button 
+                    variant="brand" 
+                    label="New Store" 
+                    onclick={handleNewStore}>
+                </lightning-button>
+            </div>
+            <div class="card-body">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>STORE NAME</th>
+                            <th>URL</th>
+                            <th>STATUS</th>
+                            <th>CATALOGUE CONNECTED</th>
+                            <th>CREATED DATE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={stores} for:item="store">
+                            <tr key={store.Id}>
+                                <td>
+                                    <a href="#" data-id={store.Id} onclick={handleStoreNavigation}>
+                                        {store.Name}
+                                    </a>
+                                </td>
+                                <td>{store.subDomain}</td>
+                                <td>
+                                    <span class={store.statusClass}>{store.storeStatus}</span>
+                                </td>
+                                <td>
+                                    <template if:true={store.catalogueConnected}>
+                                        <lightning-icon icon-name="utility:check" size="small" class="success-icon"></lightning-icon>
+                                        Yes
+                                    </template>
+                                    <template if:false={store.catalogueConnected}>
+                                        <lightning-icon icon-name="utility:close" size="small" class="error-icon"></lightning-icon>
+                                        No
+                                    </template>
+                                </td>
+                                <td>{store.formattedCreatedDate}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Service Engagements Section -->
+        <div class="info-card">
+            <div class="card-header">
+                <h2>Service Engagements ({serviceEngagements.length})</h2>
+                <lightning-button 
+                    variant="brand" 
+                    label="Add Service" 
+                    onclick={handleAddService}>
+                </lightning-button>
+            </div>
+            <div class="card-body">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>SERVICE TYPE</th>
+                            <th>START DATE</th>
+                            <th>RENEWAL DATE</th>
+                            <th>STATUS</th>
+                            <th>ENGAGEMENT OWNER</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={serviceEngagements} for:item="service">
+                            <tr key={service.Id}>
+                                <td>
+                                    <a href="#" data-id={service.Id} onclick={handleServiceNavigation}>
+                                        {service.serviceType}
+                                    </a>
+                                </td>
+                                <td>{service.formattedStartDate}</td>
+                                <td>{service.formattedRenewalDate}</td>
+                                <td>
+                                    <span class="status-badge status-active">{service.engagementStatus}</span>
+                                </td>
+                                <td>{service.engagementOwner}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    <!-- </div> -->
+    </lightning-card>
+</template>

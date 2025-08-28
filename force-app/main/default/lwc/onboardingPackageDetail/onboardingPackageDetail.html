@@ -1,0 +1,249 @@
+<template>
+    <div class="onboarding-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="package-icon">
+                        <lightning-icon icon-name="standard:opportunity" alternative-text="Package" size="medium"></lightning-icon>
+                    </div>
+                    <div class="header-info">
+                        <h1 class="package-title">{onboardingData.name} </h1>
+                        <p class="package-subtitle">{onboardingData.tier} • Started Aug 5, 2024</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                <template if:false={isEditMode}>
+                    <lightning-button 
+                        variant="neutral" 
+                        label="Edit" 
+                        onclick={handleEdit}>
+                    </lightning-button>
+                </template>
+                
+            </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+<div class="progress-section">
+    <h2 class="section-title">Onboarding Progress</h2>
+    
+    <!-- Overall Progress - First Section -->
+    <div class="overall-progress-section">
+        <div class="progress-header">
+            <span class="progress-label">OVERALL PROGRESS</span>
+            <template if:false={isEditMode}>
+                <span class="progress-percentage">{onboardingData.percentComplete}% Complete</span>
+            </template>
+            <template if:true={isEditMode}>
+                <div class="edit-percentage">
+                    <input 
+                        type="number" 
+                        class="edit-input-small" 
+                        value={editableData.percentComplete} 
+                        data-field="percentComplete"
+                        onchange={handleFieldChange}
+                        min="0" max="100">
+                    <span>% Complete</span>
+                </div>
+            </template>
+        </div>
+        
+        <!-- SLDS Progress Bar -->
+        <div class="slds-progress-bar slds-progress-bar_large" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressValue} role="progressbar" aria-labelledby="progress-bar-label">
+            <span class="slds-progress-bar__value" style={progressBarStyle}>
+                <span class="slds-assistive-text">Progress: {onboardingData.percentComplete}%</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Account Information Card -->
+        <div class="info-card">
+            <div class="card-body">
+                <template if:false={isEditMode}>
+                    <!-- View Mode -->
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label class="field-label">TARGET GO-LIVE</label>
+                            <div class="field-value">{formattedGoLiveDate}</div>
+                        </div>
+                        <div class="info-item">
+                            <label class="field-label">PACKAGE TIER</label>
+                            <div class={partnerTierClass}>
+                                {onboardingData.tier}
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <label class="field-label">RISK FLAG</label>
+                            <div class={riskLevelClass}>
+                                {onboardingData.riskLevel} RISK 
+                            </div>
+                        </div>
+                       
+                        <div class="info-item">
+                            <label class="field-label">PARTNER CONTACT</label>
+                            <div class={partnerStatusClass}>
+                                alex.rodriguez@ryhtmentertainment.com
+                            </div>
+                        </div>
+
+                        
+                        <div class="info-item">
+                            <label class="field-label">ONBOARDING MANAGER</label>
+                            <div class="field-value">Emma Thopson</div>
+                        </div>
+
+                        <div class="info-item">
+                            <label class="field-label">PERCENT COMPLETE</label>
+                            <div class="field-value">{onboardingData.percentComplete}</div>
+                        </div>
+                        
+                    </div>
+                </template>
+                
+                <template if:true={isEditMode}>
+                    <!-- Edit Mode -->
+                    <!-- Replace your existing lightning-record-edit-form section with this -->
+
+                    <lightning-record-edit-form 
+                        object-api-name="Onboarding_Package__c" 
+                        record-id={recordId}
+                        onsuccess={handleSuccess}
+                        onerror={handleError}>
+                        <div class="edit-grid">
+                            <lightning-input-field field-name="Target_Go_Live_Date__c"></lightning-input-field>
+                            <lightning-input-field field-name="Tier__c"></lightning-input-field>
+                            <lightning-input-field field-name="Risk_Level__c"></lightning-input-field>
+                            <lightning-input-field field-name="Percent_Complete__c"></lightning-input-field>
+                            <lightning-input-field field-name="AnnualRevenue"></lightning-input-field>
+                        </div>
+                        <div class="edit-actions">
+                            <lightning-button 
+                                variant="neutral" 
+                                label="Cancel" 
+                                onclick={handleCancel}
+                                disabled={isLoading}>
+                            </lightning-button>
+                            <lightning-button 
+                                variant="brand" 
+                                label="Save" 
+                                type="submit"
+                                disabled={isLoading}>
+                            </lightning-button>
+                            <template if:true={isLoading}>
+                                <lightning-spinner alternative-text="Saving..." size="small"></lightning-spinner>
+                            </template>
+                        </div>
+                    </lightning-record-edit-form>
+                </template>
+            </div>
+        </div>
+</div>
+
+        <!-- Milestones Section -->
+        <div class="milestones-section">
+            <div class="section-header">
+                <h2 class="section-title">Onboarding Milestones</h2>
+                <button class="btn btn-link" onclick={handleAddMilestone}>Add Milestone</button>
+            </div>
+            <div class="table-container">
+                <table class="milestones-table">
+                    <thead>
+                        <tr>
+                            <th>MILESTONE</th>
+                            <th>STATUS</th>
+                            <th>DUE DATE</th>
+                            <!-- <th>OWNER</th> -->
+                            <th>NOTES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={milestones} for:item="milestone">
+                            <tr key={milestone.id}>
+                                <td>
+                                    <!-- <a href="#" class="milestone-link">{milestone.name}</a> -->
+                                     <a href="#" class="milestone-link" data-id={milestone.id} onclick={openMilestoneRecord}>{milestone.name}</a>
+                                </td>
+
+                                <td>
+                                    <span class={milestone.statusClass}>{milestone.status}</span>
+                                </td>
+                                <td>{milestone.dueDate}</td>
+                                <!-- <td>{milestone.completedBy}</td> -->
+                                <td>
+                                    <template if:true={milestone.notes}>
+                                        <!-- <span class="notes-text"> {milestone.notes}</span> -->
+                                         <span> {milestone.notes}</span>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Training Modules Section -->
+        <div class="training-section">
+
+             <div class="section-header">
+                <h2 class="section-title">Training Modules</h2>
+                <button class="btn btn-link" onclick={handleAddModule}>Add Module</button>
+            </div>
+
+            
+            <div class="table-container">
+                <table class="training-table">
+                    <thead>
+                        <tr>
+                            <th>MODULE</th>
+                            <!-- <th>ASSIGNED TO</th> -->
+                            <th>STATUS</th>
+                            <th>COMPLETION DATE</th>
+                            <th>SCORE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={trainingModules} for:item="module">
+                            <tr key={module.id}>
+                                <td>
+                                    <!-- <a href="#" class="module-link">{module.name}</a> -->
+                                        <a href="#" class="module-link" data-id={module.id} onclick={openModuleRecord}>{module.name}</a>
+                                </td>
+                                <!-- <td>{module.assignedPerson}</td> -->
+                                <td>
+                                    <span class={module.statusClass}>{module.status}</span>
+                                </td>
+                                <td>
+                                    <template if:true={module.completionDate}>
+                                        {module.completionDate}
+                                    </template>
+                                    <template if:false={module.completionDate}>
+                                        -
+                                    </template>
+                                </td>
+                                <td>
+                                    <template if:true={module.score}>
+                                        {module.score}%
+                                    </template>
+                                    <template if:false={module.score}>
+                                        -
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error handling -->
+    <template if:true={error}>
+        <div class="error-message">
+            <lightning-formatted-text value={error.body.message}></lightning-formatted-text>
+        </div>
+    </template>
+</template>

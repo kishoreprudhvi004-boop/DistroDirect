@@ -1,0 +1,187 @@
+<template>
+    <div class="partner-account-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="account-icon">
+                <lightning-icon icon-name="standard:account" size="large"></lightning-icon>
+            </div>
+            <div class="header-info">
+                <h1 class="account-title">Harmony Records - Partner Account</h1>
+                <div class="header-subtitle">
+                    <span class="tier-badge premium">Premium Tier</span>
+                    <span class="separator">•</span>
+                    <span>Active Partner since Mar 2024</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <lightning-button label="Edit" onclick={handleEdit}></lightning-button>
+                <lightning-button label="New Store" variant="brand" onclick={handleNewStore}></lightning-button>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Left Column - Account Information -->
+            <div class="left-column">
+                <div class="info-section">
+                    <h2 class="section-title">Account Information</h2>
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <div class="info-item">
+                                <div class="field-label">Partner Name</div>
+                                <div class="field-value">Harmony Records</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="field-label">Partner Tier</div>
+                                <div class="field-value">
+                                    <span class="tier-badge premium">Premium</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-item">
+                                <div class="field-label">Region</div>
+                                <div class="field-value">Australia & New Zealand</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="field-label">Status</div>
+                                <div class="field-value">
+                                    <span class="status-badge active">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-item">
+                                <div class="field-label">Primary Contact</div>
+                                <div class="field-value">
+                                    <a href="mailto:sarah.mitchell@harmonyrecords.com" class="contact-link">
+                                        sarah.mitchell@harmonyrecords.com
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="field-label">Go-Live Date</div>
+                                <div class="field-value">March 15, 2024</div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-item">
+                                <div class="field-label">Current Plan</div>
+                                <div class="field-value">Premium Distribution + GroupSpeed</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="field-label">Monthly Revenue</div>
+                                <div class="field-value">$2,850 AUD</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Recent Leads -->
+            <div class="right-column">
+                <lightning-card class="leads-card">
+                    <div class="card-header">
+                        <div class="section-title">Recent Leads</div>
+                        <div class="header-actions">
+                            <lightning-button label="Import" class="action-btn" onclick={handleImport}></lightning-button>
+                            <lightning-button label="Export" class="action-btn" onclick={handleExport}></lightning-button>
+                            <lightning-button label="New Lead" variant="brand" class="action-btn" onclick={handleNewLead}></lightning-button>
+                        </div>
+                    </div>
+
+                    <!-- Leads Table -->
+                    <div class="table-container">
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_striped">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th class="slds-text-title_caps" scope="col">
+                                        <div class="slds-truncate" title="Lead Name">Lead Name</div>
+                                    </th>
+                                    <th class="slds-text-title_caps" scope="col">
+                                        <div class="slds-truncate" title="Company">Company</div>
+                                    </th>
+                                    <th class="slds-text-title_caps" scope="col">
+                                        <div class="slds-truncate" title="Email">Email</div>
+                                    </th>
+                                    <th class="slds-text-title_caps" scope="col">
+                                        <div class="slds-truncate" title="Status">Status</div>
+                                    </th>
+                                    <th class="slds-text-title_caps" scope="col">
+                                        <div class="slds-truncate" title="Created Date">Created</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={leads} for:item="lead">
+                                    <tr key={lead.Id} class="slds-hint-parent">
+                                        <td data-label="Lead Name">
+                                            <div class="slds-truncate">
+                                                <a href="javascript:void(0)" 
+                                                   data-id={lead.Id} 
+                                                   onclick={openLeadRecord}
+                                                   class="lead-link">
+                                                    {lead.Name}
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td data-label="Company">
+                                            <div class="slds-truncate">{lead.Company}</div>
+                                        </td>
+                                        <td data-label="Email">
+                                            <div class="slds-truncate">{lead.Email}</div>
+                                        </td>
+                                        <td data-label="Status">
+                                            <span class={lead.statusClass}>{lead.Status}</span>
+                                        </td>
+                                        <td data-label="Created Date">
+                                            <div class="slds-truncate">{lead.formattedDate}</div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Footer -->
+                    <template if:true={showPagination}>
+                        <div class="pagination-container">
+                            <div class="pagination-wrapper">
+                                <button 
+                                    class="pagination-arrow" 
+                                    onclick={handlePreviousPage} 
+                                    disabled={isFirstPage}>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                                    </svg>
+                                </button>
+
+                                <div class="page-numbers">
+                                    <template for:each={pageNumbers} for:item="page">
+                                        <button 
+                                            key={page.number}
+                                            class="page-number" 
+                                            data-page={page.number}
+                                            data-active={page.isActive}
+                                            onclick={handlePageClick}>
+                                            {page.number}
+                                        </button>
+                                    </template>
+                                </div>
+
+                                <button 
+                                    class="pagination-arrow"
+                                    onclick={handleNextPage} 
+                                    disabled={isLastPage}>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+                </lightning-card>
+            </div>
+        </div>
+    </div>
+</template>

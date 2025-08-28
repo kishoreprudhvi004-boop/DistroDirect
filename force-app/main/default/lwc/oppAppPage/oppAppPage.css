@@ -1,0 +1,242 @@
+:host {
+    --lwc-page-header-display: none;
+}
+
+.slds-page-header {
+    display: none;
+}
+
+/* Section Styling */
+.opportunities-section {
+    margin-top: 1rem;
+    background: white;
+    border-radius: 0.375rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #181818;
+    padding: 1rem 1rem 0.5rem 1rem;
+    margin: 0;
+}
+
+/* Table Container */
+.table-container {
+    overflow-x: auto;
+    padding: 0 1rem 1rem 1rem;
+}
+
+/* Enhanced Table Styling */
+.slds-table {
+    background: white;
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+.slds-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #5c6873;
+    padding: 0.75rem;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.slds-table td {
+    padding: 0.875rem 0.75rem;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: middle;
+}
+
+.slds-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Opportunity Link Styling */
+.opportunity-link {
+    color: #0176d3;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.opportunity-link:hover {
+    color: #014486;
+    text-decoration: underline;
+}
+
+/* Stage Badge Styling - Updated for your stages */
+.stage-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.stage-new {
+    background-color: #ede9fe;
+    color: #6b46c1;
+    border: 1px solid #8b5cf6;
+}
+
+.stage-qualified {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #3b82f6;
+}
+
+.stage-demo {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+.stage-proposal {
+    background-color: #fed7d7;
+    color: #c53030;
+    border: 1px solid #e53e3e;
+}
+
+.stage-legal {
+    background-color: #fce7f3;
+    color: #be185d;
+    border: 1px solid #ec4899;
+}
+
+.stage-closed-won {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #10b981;
+}
+
+.stage-closed-lost {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #ef4444;
+}
+
+.stage-default {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #94a3b8;
+}
+
+/* Value Styling */
+.amount-value {
+    font-weight: 600;
+    color: #181818;
+}
+
+.probability-value {
+    font-weight: 500;
+    color: #4b5563;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slds-table th,
+    .slds-table td {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .section-header {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+    
+    .stage-badge {
+        font-size: 0.6875rem;
+        padding: 0.1875rem 0.5rem;
+    }
+}
+
+/* Pagination Styling */
+.pagination-container {
+    padding: 1rem;
+    border-top: 1px solid #e5e5e5;
+    background-color: #fafbfc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pagination-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pagination-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d8dde6;
+    background-color: white;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    color: #5c6873;
+    transition: all 0.2s ease;
+}
+
+.pagination-arrow:hover:not(:disabled) {
+    background-color: #f3f4f6;
+    color: #0176d3;
+    border-color: #0176d3;
+}
+
+.pagination-arrow:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f8f9fa;
+}
+
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0 0.5rem;
+}
+
+.page-numbers button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d8dde6;
+    background-color: white;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    color: #5c6873;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.page-numbers button:hover {
+    background-color: #f3f4f6;
+    color: #0176d3;
+    border-color: #0176d3;
+}
+
+.page-numbers button[data-active="true"] {
+    background-color: #0176d3;
+    color: white;
+    border-color: #0176d3;
+    font-weight: 600;
+}
+
+.page-numbers button[data-active="true"]:hover {
+    background-color: #014486;
+    border-color: #014486;
+}
